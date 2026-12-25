@@ -33,4 +33,4 @@ To add more, follow `images/media/README.md`.
 
 ## Site map
 
-Home, Reviews, About, Music, Media (Photos / Videos), Writings, mailing list
+Home, About, Music, Media (Photos / Videos), Writings, Reviews, mailing list
