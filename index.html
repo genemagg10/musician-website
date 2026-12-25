@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alberto - Musician, Songwriter &amp; Writer</title>
+    <link rel="icon" href="images/lovemoodsii.png" type="image/png">
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,6 +25,7 @@
                 <li><a href="#reviews">Reviews</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#discography">Music</a></li>
+                <li><a href="#media">Media</a></li>
                 <li><a href="#writings">Writings</a></li>
             </ul>
         </div>
@@ -83,8 +85,7 @@
         <div class="container">
             <div class="about-content">
                 <div class="about-image">
-                    <!-- TODO: replace images/about.jpeg with a different-background about shot (do not invent a mural). -->
-                    <img src="images/about.jpeg" alt="Alberto standing in front of a colorful singer mural" class="about-photo">
+                    <img src="images/about-depot.jpg" alt="Alberto seated in a fedora at The Depot cafe and bookstore, singing into a microphone" class="about-photo" width="1170" height="1697">
                 </div>
                 <div class="about-text">
                     <h2 class="section-title">About Alberto</h2>
@@ -127,7 +128,7 @@
             <!-- Standalone recordings — playable outside the album tracklist -->
             <div class="standalone-listen" id="listen">
                 <h3 class="standalone-heading">Standalone Recordings</h3>
-                <p class="standalone-intro">Listen here on their own — both songs also appear on <em>Love Moods</em>.</p>
+                <p class="standalone-intro">Listen here on their own. Both songs also appear on <em>Love Moods</em>.</p>
                 <div class="standalone-grid">
                     <article class="standalone-card" id="listen-no-reason">
                         <div class="standalone-card-top">
@@ -135,20 +136,20 @@
                             <span class="standalone-from">From Love Moods</span>
                         </div>
                         <h4>No Reason, No Rhyme</h4>
-                        <p class="standalone-note">A new iPhone voice-memo take of the album original. ~3:09</p>
+                        <p class="standalone-note">A new voice-memo take of the album original. ~3:09</p>
                         <audio class="standalone-audio" id="standalone-no-reason-audio" controls preload="metadata" src="audio/no-reason-no-rhyme.mp3">
                             Your browser does not support the audio player.
                         </audio>
-                        <p class="standalone-audio-status" id="standalone-no-reason-status" hidden>This recording is being added. Please check back shortly.</p>
+                        <p class="standalone-audio-status" id="standalone-no-reason-status" hidden>This recording could not be loaded.</p>
                     </article>
                     <article class="standalone-card" id="listen-old-men">
                         <div class="standalone-card-top">
-                            <span class="standalone-badge soon">Coming soon</span>
+                            <span class="standalone-badge">Album track</span>
                             <span class="standalone-from">From Love Moods</span>
                         </div>
                         <h4>Old Men Sing The Blues</h4>
-                        <p class="standalone-note">A matching standalone player will appear here once the audio file is ready.</p>
-                        <div class="standalone-soon" role="status">Audio coming soon</div>
+                        <p class="standalone-note">The <em>Love Moods</em> recording, listed here on its own. A public streaming page for this song is not up yet.</p>
+                        <a href="#love-moods-old-men" class="standalone-jump" data-album-jump="love-moods">Open it in the Love Moods track list</a>
                     </article>
                 </div>
             </div>
@@ -196,7 +197,10 @@
                             <div class="streaming-links">
                                 <a href="https://open.spotify.com/album/5hBLAW0H7uZZ40rNCHbsUi" target="_blank" rel="noopener" class="streaming-btn spotify">Spotify</a>
                                 <a href="https://music.apple.com/us/album/love-moods-ii/1877424947" target="_blank" rel="noopener" class="streaming-btn apple">Apple Music</a>
-                                <a href="https://youtube.com/playlist?list=OLAK5uy_mbUkAuFneA33zHXKwazXkdWsK6BFaZQLA&si=WbYVdlIra4usf4vj" target="_blank" rel="noopener" class="streaming-btn youtube">YouTube</a>
+                                <a href="https://www.youtube.com/playlist?list=OLAK5uy_mbUkAuFneA33zHXKwazXkdWsK6BFaZQLA" target="_blank" rel="noopener" class="streaming-btn youtube">YouTube</a>
+                                <a href="https://music.amazon.com/albums/B0GNMGS7TV" target="_blank" rel="noopener" class="streaming-btn amazon">Amazon Music</a>
+                                <a href="https://www.deezer.com/album/919743271" target="_blank" rel="noopener" class="streaming-btn deezer">Deezer</a>
+                                <a href="https://www.pandora.com/artist/alberto/love-moods-2/ALVtvZdmPwt3nZZ" target="_blank" rel="noopener" class="streaming-btn pandora">Pandora</a>
                             </div>
                         </div>
                     </div>
@@ -204,7 +208,7 @@
                         <h4>Track List <span class="tracklist-hint">— click a track to preview</span></h4>
                         <ol class="tracks">
                             <li data-spotify="2QHNwAhHBfzS2fL4CkPAQR" data-apple-album="1877424947" data-apple-track="1877424948" data-track-name="Throw It Away" data-album-name="Love Moods II"><span class="track-name">Throw It Away</span><span class="track-duration">5:23</span></li>
-                            <li data-spotify="6LwTmiu7vmzS84Mpb0ZlKU" data-apple-album="1877424947" data-apple-track="1877424949" data-track-name="I Concentrate On You" data-album-name="Love Moods II"><span class="track-name">I Concentrate On You</span><span class="track-duration">5:23</span></li>
+                            <li data-spotify="6LwTmiu7vmzS84Mpb0ZlKU" data-apple-album="1877424947" data-apple-track="1877424949" data-track-name="I Concentrate On You" data-album-name="Love Moods II"><span class="track-name">I Concentrate On You</span><span class="track-duration">4:51</span></li>
                             <li data-spotify="1JeHeVKmJZcEtnlPiyIH3f" data-apple-album="1877424947" data-apple-track="1877424950" data-track-name="Back To The Island" data-album-name="Love Moods II"><span class="track-name">Back To The Island</span><span class="track-duration">5:12</span></li>
                             <li data-spotify="4hHdarQHCs391dFt33fUD5" data-apple-album="1877424947" data-apple-track="1877424951" data-track-name="I'm On Your Side" data-album-name="Love Moods II"><span class="track-name">I'm On Your Side</span><span class="track-duration">4:55</span></li>
                             <li data-spotify="15EZ8XQtybYXcUuYatL5uM" data-apple-album="1877424947" data-apple-track="1877424952" data-track-name="Soul Mates" data-album-name="Love Moods II"><span class="track-name">Soul Mates</span><span class="track-duration">4:12</span></li>
@@ -229,6 +233,7 @@
                             <p class="album-description">
                                 Alberto's debut <em>Love Moods</em> CD contains 12 cover songs from Charles Brown, Jules Stein, Stanley Turrentine, Dori Caymi, Ray Noble, Bill Evans, Neil Young, Greg Brown, Keb Mo, Kevin Mahogany, and Leon Russell, that cover the love experience spectrum: searching, salvation, sweetness, passion, fascination, conflict, disappointment, separation, longing, loss and loving memories. Also features one original Alberto song that addresses the sadness of gun violence in the U.S.
                             </p>
+                            <p class="album-availability">The debut album is not on the public streaming catalogs yet. Play the new take of <a href="#listen-no-reason">No Reason, No Rhyme</a> above.</p>
                         </div>
                     </div>
                     <div class="tracklist">
@@ -243,7 +248,7 @@
                             <li data-spotify="" data-apple-album="" data-apple-track="" data-track-name="You Drive Me Crazy" data-album-name="Love Moods"><span class="track-name">You Drive Me Crazy</span><span class="track-duration">5:00</span></li>
                             <li data-spotify="" data-apple-album="" data-apple-track="" data-track-name="Dirty, Low Down and Bad" data-album-name="Love Moods"><span class="track-name">Dirty, Low Down and Bad</span><span class="track-duration">2:39</span></li>
                             <li data-spotify="" data-apple-album="" data-apple-track="" data-track-name="Birds" data-album-name="Love Moods"><span class="track-name">Birds</span><span class="track-duration">3:52</span></li>
-                            <li data-spotify="" data-apple-album="" data-apple-track="" data-track-name="Old Men Sing The Blues" data-album-name="Love Moods"><span class="track-name">Old Men Sing The Blues</span><span class="track-duration">5:59</span></li>
+                            <li id="love-moods-old-men" data-spotify="" data-apple-album="" data-apple-track="" data-track-name="Old Men Sing The Blues" data-album-name="Love Moods"><span class="track-name">Old Men Sing The Blues</span><span class="track-duration">5:59</span></li>
                             <li data-spotify="" data-apple-album="" data-apple-track="" data-audio="audio/no-reason-no-rhyme.mp3" data-track-name="No Reason, No Rhyme" data-album-name="Love Moods"><span class="track-name">No Reason, No Rhyme <a href="#listen-no-reason" class="track-badge">New take</a></span><span class="track-duration">4:32</span></li>
                             <li data-spotify="" data-apple-album="" data-apple-track="" data-track-name="Think of Me" data-album-name="Love Moods"><span class="track-name">Think of Me</span><span class="track-duration">3:18</span></li>
                         </ol>
@@ -251,6 +256,87 @@
 
                 </div>
 
+            </div>
+        </div>
+    </section>
+
+    <!-- Media Section -->
+    <section id="media" class="media-section">
+        <div class="container">
+            <h2 class="section-title">Media</h2>
+            <p class="media-intro">Photos from the studio and the stage, plus live performances.</p>
+
+            <div class="media-tabs" role="tablist" aria-label="Media">
+                <button class="media-tab active" data-media-tab="photos" role="tab" aria-selected="true" id="media-tab-photos" aria-controls="media-photos">Photos</button>
+                <button class="media-tab" data-media-tab="videos" role="tab" aria-selected="false" id="media-tab-videos" aria-controls="media-videos">Videos</button>
+            </div>
+
+            <div class="media-panel active" id="media-photos" role="tabpanel" aria-labelledby="media-tab-photos">
+                <!-- Add more photos by copying a figure.media-photo block. See images/media/README.md -->
+                <div class="media-photo-grid">
+                    <figure class="media-photo media-photo-wide">
+                        <picture>
+                            <source srcset="images/media/band-studio-group.webp" type="image/webp">
+                            <img src="images/media/band-studio-group.jpg" alt="Seven musicians from the Love Moods band standing on a wood-paneled studio stage with a grand piano and drum kit" width="1600" height="848" loading="lazy">
+                        </picture>
+                        <figcaption>The band in the studio.</figcaption>
+                    </figure>
+                    <figure class="media-photo">
+                        <img src="images/media/jazz-conservatory-stage.jpg" alt="Alberto singing with his band on the pink brick stage at the California Jazz Conservatory" width="1170" height="860" loading="lazy">
+                        <figcaption>California Jazz Conservatory.</figcaption>
+                    </figure>
+                    <figure class="media-photo">
+                        <img src="images/media/jazzschool-performance.jpg" alt="Alberto singing into a microphone at The Jazzschool, with a grand piano and music-note wall behind him" width="1168" height="1416" loading="lazy">
+                        <figcaption>The Jazzschool.</figcaption>
+                    </figure>
+                    <figure class="media-photo">
+                        <img src="images/media/harmonica-fedora.jpg" alt="Alberto in a black fedora and sunglasses playing harmonica, with colorful jazz paintings on the wall behind him" width="1500" height="2000" loading="lazy">
+                        <figcaption>Harmonica, indoors.</figcaption>
+                    </figure>
+                    <figure class="media-photo">
+                        <img src="images/media/depot-dusk-harmonica.jpg" alt="Alberto playing harmonica outside The Depot at dusk while a guitarist sings beside him" width="1500" height="2000" loading="lazy">
+                        <figcaption>Outside The Depot at dusk.</figcaption>
+                    </figure>
+                    <figure class="media-photo">
+                        <img src="images/media/late-night-trouble-harmonica.jpg" alt="Alberto playing harmonica on the sidewalk in front of the Late Night Trouble mural" width="507" height="900" loading="lazy">
+                        <figcaption>Late Night Trouble mural.</figcaption>
+                    </figure>
+                    <figure class="media-photo">
+                        <img src="images/media/backyard-jam.jpg" alt="An older film photo of a backyard jam with a saxophone player in a straw hat and a guitarist" width="2000" height="1329" loading="lazy">
+                        <figcaption>Backyard jam.</figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <div class="media-panel" id="media-videos" role="tabpanel" aria-labelledby="media-tab-videos">
+                <!-- Add more videos by copying a figure.media-video block. See images/media/README.md -->
+                <div class="media-video-grid">
+                    <figure class="media-video media-video-wide">
+                        <video class="media-player" controls playsinline preload="metadata" poster="images/media/jazz-conservatory-live-poster.jpg" width="540" height="304">
+                            <source src="videos/jazz-conservatory-live.mp4" type="video/mp4">
+                            Your browser does not support the video player.
+                        </video>
+                        <figcaption>Live at the California Jazz Conservatory. About 5 minutes.</figcaption>
+                    </figure>
+                    <figure class="media-video">
+                        <video class="media-player" controls playsinline preload="metadata" poster="images/media/sidewalk-harmonica-poster.jpg" width="320" height="240">
+                            <source src="videos/sidewalk-harmonica.mp4" type="video/mp4">
+                            Your browser does not support the video player.
+                        </video>
+                        <figcaption>Sidewalk set: harmonica with a guitarist.</figcaption>
+                    </figure>
+                    <figure class="media-video">
+                        <div class="media-embed">
+                            <iframe
+                                src="https://www.youtube.com/embed/videoseries?list=OLAK5uy_mbUkAuFneA33zHXKwazXkdWsK6BFaZQLA"
+                                title="Love Moods II album playlist on YouTube"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen
+                                loading="lazy"></iframe>
+                        </div>
+                        <figcaption>Love Moods II — official album playlist</figcaption>
+                    </figure>
+                </div>
             </div>
         </div>
     </section>
@@ -267,8 +353,12 @@
             </div>
 
             <!-- Screenplays Tab -->
-            <!-- TODO: add Bonnie + Alberto mural photo for this section when supplied. A studio band group photo may also arrive later. Do not invent mural photos. -->
             <div class="writings-panel active" id="tab-screenplays" role="tabpanel">
+
+                <figure class="writings-photo">
+                    <img src="images/destiny-jazz-mural.jpg" alt="Albert and Bonnie standing in front of the Destiny's Jazz mural" width="2000" height="1576" loading="lazy">
+                    <figcaption>Albert and Bonnie at the Destiny's Jazz mural.</figcaption>
+                </figure>
 
                 <div class="screenplay-card">
                     <div class="screenplay-header">
@@ -523,8 +613,8 @@
                 loading="lazy" title="Track preview player"></iframe>
             <audio id="preview-audio" controls preload="metadata"></audio>
             <div class="preview-no-id">
-                <p>Track preview not yet available.</p>
-                <p class="preview-no-id-sub">Streaming IDs have not been added for this track yet.</p>
+                <p>A preview is not available for this track.</p>
+                <p class="preview-no-id-sub">The debut album is not on the public streaming catalogs yet.</p>
             </div>
         </div>
     </div>
