@@ -1,3 +1,5 @@
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // Mobile Menu Toggle
 const menuToggle = document.querySelector('.menu-toggle');
 const navMenu = document.querySelector('.nav-menu');
@@ -17,17 +19,29 @@ navLinks.forEach(link => {
 });
 
 // Smooth scroll with offset for fixed navbar
+function scrollToHash(hash) {
+    const target = document.querySelector(hash);
+    if (!target) return;
+    const offsetTop = target.getBoundingClientRect().top + window.pageYOffset - 70;
+    window.scrollTo({
+        top: offsetTop,
+        behavior: prefersReducedMotion ? 'auto' : 'smooth'
+    });
+}
+
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            const offsetTop = target.getBoundingClientRect().top + window.pageYOffset - 70;
-            window.scrollTo({
-                top: offsetTop,
-                behavior: 'smooth'
-            });
+        const albumId = this.dataset.albumJump;
+        if (albumId) {
+            const card = document.querySelector(`.album-card[data-album="${albumId}"]`);
+            if (card) card.click();
         }
+        const hash = this.getAttribute('href');
+        requestAnimationFrame(() => {
+            scrollToHash(hash);
+            window.dispatchEvent(new Event('scroll'));
+        });
     });
 });
 
@@ -68,6 +82,33 @@ albumCards.forEach(card => {
     });
 });
 
+// Media tab switching
+const mediaTabs = document.querySelectorAll('.media-tab');
+const mediaPanels = document.querySelectorAll('.media-panel');
+
+mediaTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+        const targetTab = tab.dataset.mediaTab;
+
+        mediaTabs.forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+
+        mediaPanels.forEach(panel => panel.classList.remove('active'));
+        const targetPanel = document.getElementById('media-' + targetTab);
+        if (targetPanel) {
+            targetPanel.classList.add('active');
+        }
+
+        if (targetTab !== 'videos') {
+            document.querySelectorAll('.media-player').forEach(player => player.pause());
+        }
+    });
+});
+
 // Writings tab switching
 const writingsTabs = document.querySelectorAll('.writings-tab');
 const writingsPanels = document.querySelectorAll('.writings-panel');
@@ -93,8 +134,8 @@ writingsTabs.forEach(tab => {
 
 // Intersection Observer for fade-in animations
 const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -100px 0px'
+    threshold: 0.01,
+    rootMargin: '0px 0px 0px 0px'
 };
 
 const observer = new IntersectionObserver((entries) => {
@@ -106,13 +147,28 @@ const observer = new IntersectionObserver((entries) => {
     });
 }, observerOptions);
 
-const animateElements = document.querySelectorAll('.album-grid, .about-content, .tracklist, .standalone-listen, .screenplay-card, .writing-piece, .reviews-list');
-animateElements.forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(30px)';
-    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(el);
-});
+const animateElements = document.querySelectorAll('.album-grid, .about-content, .tracklist, .standalone-listen, .screenplay-card, .writing-piece, .reviews-list, .media-photo-grid, .media-video-grid, .writings-photo');
+if (!prefersReducedMotion) {
+    animateElements.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+    // If a hash jump lands on a tall block, reveal anything already on screen.
+    const revealVisible = () => {
+        animateElements.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+            }
+        });
+    };
+    window.addEventListener('scroll', revealVisible, { passive: true });
+    window.addEventListener('hashchange', () => requestAnimationFrame(revealVisible));
+    requestAnimationFrame(revealVisible);
+}
 
 // Track preview player
 const previewPlayer = document.getElementById('preview-player');
@@ -271,8 +327,29 @@ document.addEventListener('keydown', e => {
     }
 });
 
+// Pause other media when a video starts
+const mediaPlayers = document.querySelectorAll('.media-player');
+mediaPlayers.forEach(player => {
+    player.addEventListener('play', () => {
+        mediaPlayers.forEach(other => {
+            if (other !== player && !other.paused) other.pause();
+        });
+        pauseStandalonePlayers();
+        if (!previewAudio.paused) previewAudio.pause();
+    });
+});
+
+standalonePlayers.forEach(player => {
+    player.addEventListener('play', () => {
+        mediaPlayers.forEach(video => {
+            if (!video.paused) video.pause();
+        });
+    });
+});
+
 // Parallax effect for hero section
 window.addEventListener('scroll', () => {
+    if (prefersReducedMotion) return;
     const scrolled = window.pageYOffset;
     const heroContent = document.querySelector('.hero-content');
     if (heroContent && scrolled < window.innerHeight) {
